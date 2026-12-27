@@ -387,3 +387,16 @@ resource "aws_vpc_security_group_ingress_rule" "frontend_alb_public_https" {
   to_port     = 443
 }
 
+
+#############################################################################
+### bastion server ingress/inbound rules allowing traffic from my ip address
+#############################################################################
+resource "aws_vpc_security_group_ingress_rule" "allow_my_ip" {
+  security_group_id = local.bastion_sg_id
+  description       = "Allow SSH from my current IP"
+  
+  cidr_ipv4   = "${chomp(data.http.my_ip.response_body)}/32"
+  from_port   = 22
+  to_port     = 22
+  ip_protocol = "tcp"
+}
