@@ -323,7 +323,7 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend" {
   to_port     = 8080
 }
 
-/* 
+
 resource "aws_vpc_security_group_ingress_rule" "backend_alb_bastion" {
   security_group_id = local.backend_alb_sg_id# where we're creating the rule
   referenced_security_group_id = local.bastion_sg_id
@@ -331,7 +331,7 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_bastion" {
   ip_protocol = "tcp"
   to_port     = 22
 }
- */
+
 
 #############################################################################
 ### frontend  ingress/inbound rules allowing traffic from frontend_alb, bastion and vpn
