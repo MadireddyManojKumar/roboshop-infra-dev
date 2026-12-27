@@ -1,6 +1,6 @@
 module "security_group" {
     count = length(var.sec_grp_instances)
-    source = "git::https://github.com/MadireddyManojKumar/terraform_concepts.git//16-aws-vpc-using-terraform-modules"
+    source = "git::https://github.com/MadireddyManojKumar/terraform-module-aws-sec-grp.git"
     project_name = var.project_name
     environment  = var.environment
     vpc_id        = local.vpc_id
