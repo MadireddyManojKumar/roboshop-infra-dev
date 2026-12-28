@@ -16,3 +16,11 @@ variable "mongodb_tags" {
     description = "Mongodb server launching from bastion server"
   }
 }
+
+
+
+variable "redis_tags" {
+  default = {
+    description = "redis server launching from bastion server"
+  }
+}
