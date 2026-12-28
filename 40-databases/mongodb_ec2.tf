@@ -21,9 +21,9 @@ resource "terraform_data" "bootstrap" {
 
 connection {
     type        = "ssh"
-    user        = "ec2-user" # Use "ubuntu" for Ubuntu AMIs
-    password = DevOps321
-    host        = self.public_ip
+    user        = "ec2-user"
+    password = "DevOps321"
+    host        = aws_instance.mongodb.private_ip
   }
 
   # 2. Copy the local file to /tmp on the remote machine
