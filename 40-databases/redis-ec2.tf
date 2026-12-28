@@ -13,7 +13,7 @@
 }
 
 
-resource "terraform_data" "bootstrap" {
+resource "terraform_data" "bootstrap_redis" {
   # Re-triggers whenever the script file changes
  triggers_replace = [
   aws_instance.redis.id,
