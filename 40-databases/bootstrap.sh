@@ -1,0 +1,9 @@
+#!/bin/bash
+
+
+dnf install ansible -y
+cd /home/ec2-user
+git clone https://github.com/MadireddyManojKumar/roboshop_ansible_v3.git
+cd roboshop_ansible_v3
+git pull
+ansible-playbook -e componeni=mongodb main.yaml

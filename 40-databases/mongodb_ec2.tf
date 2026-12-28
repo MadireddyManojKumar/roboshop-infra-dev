@@ -11,3 +11,33 @@ resource "aws_instance" "mongodb" {
   })
 
 }
+
+
+resource "terraform_data" "bootstrap" {
+  # Re-triggers whenever the script file changes
+  triggers_replace = [
+    aws_instance.mongodb.id
+  ]
+
+connection {
+    type        = "ssh"
+    user        = "ec2-user" # Use "ubuntu" for Ubuntu AMIs
+    password = DevOps321
+    host        = self.public_ip
+  }
+
+  # 2. Copy the local file to /tmp on the remote machine
+  provisioner "file" {
+    source      = "${path.module}/bootstrap.sh"
+    destination = "/tmp/bootstrap.sh"
+  }
+
+  # 3. Move the file to a restricted directory and set permissions
+  provisioner "remote-exec" {
+    inline = [
+      "chmod +x tmp/bootstrap.sh",
+      "sudo sh tmp/bootstrap.sh"
+    ]
+  }
+
+} 
