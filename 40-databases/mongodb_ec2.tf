@@ -15,9 +15,10 @@ resource "aws_instance" "mongodb" {
 
 resource "terraform_data" "bootstrap" {
   # Re-triggers whenever the script file changes
-  triggers_replace = [
-    aws_instance.mongodb.id
-  ]
+ triggers_replace = [
+  aws_instance.mongodb.id,
+  filemd5("${path.module}/bootstrap.sh")
+]
 
 connection {
     type        = "ssh"
