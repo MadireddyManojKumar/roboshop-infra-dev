@@ -35,8 +35,8 @@ connection {
   # 3. Move the file to a restricted directory and set permissions
   provisioner "remote-exec" {
     inline = [
-      "chmod +x tmp/bootstrap.sh",
-      "sudo sh tmp/bootstrap.sh"
+      "chmod +x /tmp/bootstrap.sh",
+      "sudo sh /tmp/bootstrap.sh"
     ]
   }
 
