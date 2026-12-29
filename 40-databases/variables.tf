@@ -38,3 +38,13 @@ variable "rabbitmq_tags" {
   }
 }
 
+
+variable "r53_hosted_zone" {
+  default = "Z01055423405K8ZU51PTN"
+  
+}
+
+
+variable "domain_name" {
+  default = "manojkumar.blog"
+}
