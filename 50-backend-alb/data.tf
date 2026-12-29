@@ -1,9 +1,9 @@
 
 
 
-data "aws_ssm_parameter" "roboshop-dev-backend-alb" {
+data "aws_ssm_parameter" "backend-alb" {
 
-  name = "/${var.project_name}/${var.environment}/roboshop-dev-backend-alb"
+  name = "/${var.project_name}/${var.environment}/backend-alb"
 
 }
 
