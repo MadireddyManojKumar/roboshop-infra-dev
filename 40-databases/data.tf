@@ -39,3 +39,18 @@ data "aws_ssm_parameter" "redis_sec_grp_id" {
 }
 
 
+data "aws_ssm_parameter" "mysql_sec_grp_id" {
+
+  name = "/${var.project_name}/${var.environment}/mysql_sg_id"
+
+}
+
+
+data "aws_ssm_parameter" "rabbitmq_sec_grp_id" {
+
+  name = "/${var.project_name}/${var.environment}/rabbitmq_sg_id"
+
+}
+
+data "aws_caller_identity" "current" {}
+

@@ -24,3 +24,16 @@ variable "redis_tags" {
     description = "redis server launching from bastion server"
   }
 }
+
+
+variable "mysql_tags" {
+  default = {
+    description = "mysql server launching from bastion server"
+  }
+}
+
+variable "rabbitmq_tags" {
+  default = {
+    description = "rabbitmq server launching from bastion server"
+  }
+}
