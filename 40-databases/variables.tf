@@ -37,3 +37,4 @@ variable "rabbitmq_tags" {
     description = "rabbitmq server launching from bastion server"
   }
 }
+
