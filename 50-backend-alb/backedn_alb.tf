@@ -2,7 +2,7 @@ resource "aws_lb" "backend" {
   name               = "${var.project_name}-${var.environment}-backend-alb"
   internal = true
   load_balancer_type = "application"
-  security_groups    = local.backend_alb_sec_grp_id
+  security_groups    = [local.backend_alb_sec_grp_id]
   subnets            = local.private_subnet_id
 
   enable_deletion_protection = false
