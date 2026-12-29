@@ -1,6 +1,6 @@
 locals {
 
-  backend_alb_sec_grp_id     = data.aws_ssm_parameter.backend-alb.value
+  backend_alb_sec_grp_id     = data.aws_ssm_parameter.backend_alb_sg_id.value
   
   private_subnet_id = split(",", data.aws_ssm_parameter.private_subnet_ids.value)
 
