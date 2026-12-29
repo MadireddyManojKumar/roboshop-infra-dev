@@ -1,0 +1,13 @@
+locals {
+  ami_id            = data.aws_ami.main.id
+  catalogue_sg_id     = data.aws_ssm_parameter.catalogue_sec_grp_id.value
+  
+  private_subnet_id = split(",", data.aws_ssm_parameter.private_subnet_ids.value)
+  common_name = "${var.project_name}-${var.environment}-catalogue"
+
+  common_tags = {
+    Project     = var.project_name
+    Environment = var.environment
+    terraform   = "true"
+  }
+}
