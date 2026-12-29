@@ -33,7 +33,7 @@ resource "aws_lb_listener" "http" {
 
 
 resource "aws_route53_record" "backend_alb" {
-  zone_id = aws_route53_zone.primary.zone_id
+  zone_id = var.r53_hosted_zone
   name    = "*.backend-alb-${var.environment}.${var.domain_name}"
   type    = "A"
 
