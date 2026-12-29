@@ -13,7 +13,7 @@ variable "environment" {
 
 variable "backend_alb_tags" {
   default = {
-    description = "backend alb used to distribute traffic between cart, catalogue, user, shipping and payment services"
+    description = "backedn alb to route traffic to diff microservices"
   }
 }
 
