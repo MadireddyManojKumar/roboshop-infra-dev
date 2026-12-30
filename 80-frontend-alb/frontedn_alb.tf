@@ -18,7 +18,7 @@ resource "aws_lb" "frontend" {
 
 
 resource "aws_lb_listener" "https" {
-  load_balancer_arn = aws_lb.backend.arn
+  load_balancer_arn = aws_lb.frontend.arn
   port              = 443
   protocol          = "HTTPs"
    ssl_policy        = "ELBSecurityPolicy-2016-08"
