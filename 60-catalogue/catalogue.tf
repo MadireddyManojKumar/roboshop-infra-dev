@@ -42,3 +42,29 @@ connection {
   }
 
 } 
+
+
+resource "aws_ec2_instance_state" "catalogue_stop_server" {
+  instance_id = aws_instance.catalogue.id
+  state       = "stopped"
+  
+  # Optional: Set to true if the instance hangs during a normal shutdown
+  force       = false 
+  depends_on = [ terraform_data.catalogue ]
+}
+
+
+
+resource "aws_ami_from_instance" "catalogue_custom_ami" {
+  name               = "${var.project_name}-${var.environment}-catalogue"
+  source_instance_id = aws_instance.catalogue.id
+
+  # Ensures the instance is fully stopped before taking the snapshot
+  depends_on = [aws_ec2_instance_state.catalogue_stop_server]
+
+  tags = {
+    Name = "${var.project_name}-${var.environment}-catalogue"
+  }
+}
+
+
