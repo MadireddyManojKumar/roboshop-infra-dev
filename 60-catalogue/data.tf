@@ -32,4 +32,7 @@ data "aws_ssm_parameter" "catalogue_sec_grp_id" {
 
 }
 
+data "aws_ssm_parameter" "vpc_id" {
+  name = "/${var.project_name}/${var.environment}/vpc_id"
+}
 
