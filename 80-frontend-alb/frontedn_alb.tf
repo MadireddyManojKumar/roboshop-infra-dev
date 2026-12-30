@@ -1,6 +1,6 @@
 resource "aws_lb" "frontend" {
   name               = "${var.project_name}-${var.environment}-frontend-alb"
-  internal = true
+  internal = false
   load_balancer_type = "application"
   security_groups    = [local.frontend_alb_sec_grp_id]
   subnets            = local.public_subnet_id
