@@ -2,7 +2,7 @@ locals {
 
   frontend_alb_sec_grp_id     = data.aws_ssm_parameter.frontend_alb_sg_id.value
   
-  public_subnet_id = split(",", data.aws_ssm_parameter.public_subnet_ids)
+  public_subnet_id = split(",", data.aws_ssm_parameter.public_subnet_ids.value)
   frontend_alb_certificate_arn = data.aws_ssm_parameter.frontend_alb_certificate_arn.value
 
 
