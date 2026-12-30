@@ -17,3 +17,7 @@ variable "catalogue_tags" {
   }
 }
 
+
+variable "domain_name" {
+  default = "manojkumar.blog"
+}
