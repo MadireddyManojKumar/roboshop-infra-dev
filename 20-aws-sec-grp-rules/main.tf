@@ -324,7 +324,7 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend" {
 }
 
 
-resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend" {
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend_80" {
   security_group_id = local.backend_alb_sg_id# where we're creating the rule
   referenced_security_group_id = local.frontend_sg_id
   from_port   = 80
