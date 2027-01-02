@@ -2,6 +2,7 @@ resource "aws_instance" "terraform_demo" {
     ami = data.aws_ami.main.id
     instance_type = "t3.micro"
     vpc_security_group_ids = [aws_security_group.allow_docker.id] # list
+    
     # labels, metadata, info, etc
     user_data = templatefile("${path.module}/docker.sh.tftpl", {
         partition_number = 4
@@ -24,12 +25,19 @@ resource "aws_instance" "terraform_demo" {
     }
 }
 
+
+
+resource "aws_default_vpc" "default" {
+  tags = {
+    Name = "Default VPC"
+  }
+}
+
 # It creates in default VPC
 resource "aws_security_group" "allow_docker" {
   name        = "allow_terraform"
   description = "Allow TLS inbound traffic and all outbound traffic"
-  vpc_id      = "vpc-0b8a31b46d3785f7a"
-
+  
   ingress {
     from_port        = 22
     to_port          = 22
