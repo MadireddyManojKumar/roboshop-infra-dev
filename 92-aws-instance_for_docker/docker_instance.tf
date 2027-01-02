@@ -37,6 +37,7 @@ resource "aws_default_vpc" "default" {
 resource "aws_security_group" "allow_docker" {
   name        = "allow_terraform"
   description = "Allow TLS inbound traffic and all outbound traffic"
+  vpc_id = aws_default_vpc.default.id
   
   ingress {
     from_port        = 22
