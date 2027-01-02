@@ -28,6 +28,7 @@ resource "aws_instance" "terraform_demo" {
 resource "aws_security_group" "allow_docker" {
   name        = "allow_terraform"
   description = "Allow TLS inbound traffic and all outbound traffic"
+  vpc_id      = "vpc-0b8a31b46d3785f7a"
 
   ingress {
     from_port        = 22
